@@ -1,0 +1,40 @@
+framework:
+    messenger:
+
+        # -----------------------------------------------------
+        # 🚦 Default Bus
+        # -----------------------------------------------------
+        default_bus: messenger.command.bus
+
+        # -----------------------------------------------------
+        # 🚌 Message Buses
+        # -----------------------------------------------------
+        buses:
+            messenger.command.bus:
+                default_middleware: allow_no_handlers
+                middleware:
+                    - validation
+                    - doctrine_transaction
+            messenger.query.bus:
+                default_middleware: allow_no_handlers
+                middleware:
+                    - validation
+            messenger.event.bus:
+                default_middleware: allow_no_handlers
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            # async: '%env(MESSENGER_TRANSPORT_DSN)%'
+            # failed: 'doctrine://default?queue_name=failed'
+            sync: 'sync://'
+
+        routing:
+            # Route your messages to the transports
+            # 'App\Message\YourMessage': async
+
+when@test:
+    framework:
+        messenger:
+            buses:
+                messenger.command.bus: ~
+                messenger.query.bus: ~
+                messenger.event.bus: ~

@@ -1,0 +1,18 @@
+{
+    "openapi": "3.0.0",
+    "paths": {},
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "User authentication endpoints"
+        },
+        {
+            "name": "Users",
+            "description": "User management endpoints"
+        },
+        {
+            "name": "Work Entries",
+            "description": "Work entry management endpoints"
+        }
+    ]
+}
