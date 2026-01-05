@@ -23,7 +23,7 @@ final class Version20251230162825 extends AbstractMigration
                 email VARCHAR(255) NOT NULL,
                 password VARCHAR(255) NOT NULL,
                 created_at TIMESTAMP NOT NULL,
-                updated_at TIMESTAMP NOT NULL,
+                updated_at TIMESTAMP DEFAULT NULL,
                 deleted_at TIMESTAMP DEFAULT NULL,
                 PRIMARY KEY(id),
                 CONSTRAINT uniq_users_email UNIQUE (email)
@@ -37,7 +37,7 @@ final class Version20251230162825 extends AbstractMigration
                 start_date TIMESTAMP NOT NULL,
                 end_date TIMESTAMP DEFAULT NULL,
                 created_at TIMESTAMP NOT NULL,
-                updated_at TIMESTAMP NOT NULL,
+                updated_at TIMESTAMP DEFAULT NULL,
                 deleted_at TIMESTAMP DEFAULT NULL,
                 PRIMARY KEY(id),
                 CONSTRAINT fk_work_entries_user

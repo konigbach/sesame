@@ -8,9 +8,6 @@ use App\Domain\Shared\ValueObject\Uuid;
 
 interface WorkEntryRepositoryInterface
 {
-    /** @return WorkEntry[] */
-    public function findAll(): array;
-
     public function findById(Uuid $id): ?WorkEntry;
 
     /** @return WorkEntry[] */

@@ -21,17 +21,6 @@ final readonly class DoctrineWorkEntryRepository implements WorkEntryRepositoryI
         private EventBus $eventBus,
     ) {}
 
-    /** @return WorkEntry[] */
-    public function findAll(): array
-    {
-        $doctrineEntries = $this->em->getRepository(WorkEntryDoctrine::class)->findAll();
-
-        return array_map(
-            fn (WorkEntryDoctrine $doctrine) => WorkEntryMapper::toDomain($doctrine),
-            $doctrineEntries,
-        );
-    }
-
     public function findById(Uuid $id): ?WorkEntry
     {
         $doctrine = $this->em->find(WorkEntryDoctrine::class, $id->value());
@@ -42,9 +31,12 @@ final readonly class DoctrineWorkEntryRepository implements WorkEntryRepositoryI
     /** @return WorkEntry[] */
     public function findByUserId(Uuid $userId): array
     {
-        $doctrineEntries = $this->em->getRepository(WorkEntryDoctrine::class)->findBy([
-            'userId' => $userId->value(),
-        ]);
+        $doctrineEntries = $this->em
+            ->getRepository(WorkEntryDoctrine::class)
+            ->findBy(
+                ['userId' => $userId->value()],
+                ['startDate' => 'DESC'],
+            );
 
         return array_map(
             fn (WorkEntryDoctrine $doctrine) => WorkEntryMapper::toDomain($doctrine),
